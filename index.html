@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Request Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 40px; }
+    .container { background: white; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 4px; border: 1px solid #ccc; }
+    button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #45a049; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Invoice Request Form</h2>
+  <form id="invoiceForm">
+    <label>Client Name:</label>
+    <input type="text" id="client" required>
+
+    <label>Project Name:</label>
+    <input type="text" id="project" required>
+
+    <label>Amount (₱):</label>
+    <input type="number" id="amount" required>
+
+    <label>Due Date:</label>
+    <input type="date" id="due_date" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <button type="submit">Submit Invoice Request</button>
+  </form>
+  <p id="status" style="color: green;"></p>
+</div>
+
+<script>
+  const form = document.getElementById('invoiceForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const client = document.getElementById('client').value;
+    const project = document.getElementById('project').value;
+    const amount = document.getElementById('amount').value;
+    const due_date = document.getElementById('due_date').value;
+    const email = document.getElementById('email').value;
+
+    try {
+      const response = await fetch("https://your-n8n-instance/webhook/invoice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client, project, amount, due_date, email })
+      });
+
+      const data = await response.json();
+      document.getElementById('status').textContent = "Invoice request submitted successfully!";
+      form.reset();
+    } catch (error) {
+      document.getElementById('status').textContent = "Error submitting invoice request.";
+      console.error(error);
+    }
+  });
+</script>
+
+</body>
+</html>
