@@ -49,7 +49,7 @@
     const email = document.getElementById('email').value;
 
     try {
-      const response = await fetch("https://your-n8n-instance/webhook/invoice", {
+      const response = await fetch("https://primary-production-a810.up.railway.app/webhook-test/invoice", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ client, project, amount, due_date, email })
